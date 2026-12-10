@@ -122,3 +122,7 @@ Zips are watched locally only. Unpack is dry-run first. CI never unpacks operato
 STATUS: G [GAIA SOURCE ENCIRCLED] | ARCHITECT: machackabook | NUMERAL 137451921129154222
 
 Preserve. Enhance. Synthesize. Source code is the only trusted neighbor.
+
+## NEXUS NCBRE Integration
+
+NCBRE uses a SHA-256 Git object-format repository. This sync contract defines native fast-forward-only handling and a clearly labeled archive-snapshot fallback when a SHA-1-only client cannot fetch it: [NCBRE synchronization contract](docs/NCBRE_SYNC_CONTRACT_V1.md). Archive snapshots are not represented as full Git history.
