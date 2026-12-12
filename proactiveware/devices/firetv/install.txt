@@ -1,0 +1,5 @@
+Fire TV Toshiba (.64) install, from Samsung Termux:
+  adb connect 192.168.1.64:5555
+  adb push devices/firetv/agent.js /data/local/tmp/nexus-agent.js
+  adb shell "cd /data/local/tmp && nohup node nexus-agent.js > nexus-agent.log 2>&1 &"
+Node v24 is present on the TV; python3 is not. Agent heartbeats to Samsung hub :8891.

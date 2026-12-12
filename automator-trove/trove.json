@@ -1,0 +1,103 @@
+{
+ "version": "1.0",
+ "structures": [
+  {
+   "id": "boot-sequence",
+   "trigger": "login",
+   "steps": [
+    "snapshot-config",
+    "mount-nasmesh",
+    "register-satellite",
+    "audio-launch",
+    "sentinel-heartbeat"
+   ]
+  },
+  {
+   "id": "macbook-configure",
+   "trigger": "manual",
+   "steps": [
+    "profile-install",
+    "midi-aggregate",
+    "bt-exchange-ready",
+    "studio-open"
+   ]
+  },
+  {
+   "id": "nasmesh-mount",
+   "trigger": "network-join",
+   "steps": [
+    "probe-samsung-228",
+    "mount-smb",
+    "verify-merkle"
+   ]
+  },
+  {
+   "id": "audio-satellite-up",
+   "trigger": "boot-sequence.completed",
+   "steps": [
+    "satellite-register",
+    "speaker-config",
+    "route-plan"
+   ]
+  },
+  {
+   "id": "sentinel-backup",
+   "trigger": "schedule",
+   "steps": [
+    "snapshot",
+    "copy-nasmesh",
+    "copy-drive",
+    "verify"
+   ]
+  },
+  {
+   "id": "new-device-enroll",
+   "trigger": "device-join",
+   "steps": [
+    "catalog",
+    "classify",
+    "profile",
+    "satellite-register",
+    "grid-4x2-update"
+   ]
+  },
+  {
+   "id": "camera-node-up",
+   "trigger": "manual",
+   "steps": [
+    "probe-rtsp-onvif",
+    "ptz-register",
+    "inference-slot"
+   ]
+  },
+  {
+   "id": "defensive-sweep",
+   "trigger": "schedule",
+   "steps": [
+    "egress-log",
+    "pcap-plan",
+    "mitre-map",
+    "alert-file"
+   ]
+  },
+  {
+   "id": "windows-leg",
+   "trigger": "manual",
+   "steps": [
+    "powershell-remoting",
+    "airfoil-controller",
+    "version-control"
+   ]
+  },
+  {
+   "id": "beta-readiness",
+   "trigger": "manual",
+   "steps": [
+    "consent",
+    "privacy",
+    "uninstaller",
+    "docs"
+   ]
+  }
+ ]
+}

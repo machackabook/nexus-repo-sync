@@ -1,0 +1,73 @@
+{
+ "note": "User-supplied Rogue Amoeba apps, cataloged by hash. Binaries stay on user devices / GoldenGate volume; they are NOT redistributed in the GitHub repo. Integration is via their native protocols (AirPlay/RAOP) and local install scripts.",
+ "apps": [
+  {
+   "name": "Airfoil Satellite",
+   "version": "5.12.6",
+   "bundle_id": "com.rogueamoeba.AirfoilSpeakers",
+   "min_macos": "11.0.0",
+   "role": "AirPlay receiver / speaker endpoint (Mac becomes a sink for gaiaswindow Airfoil, iOS, Samsung via bridge)",
+   "zip": "AirfoilSatellite-5126.zip",
+   "sha256": "1c525427404c613be0c055143a0fa0995c2ea26b26b56a5f9dacf0787fbf9d98",
+   "supersedes": "Airfoil Speakers 4.9.2 (same bundle id)"
+  },
+  {
+   "name": "Airfoil Speakers",
+   "version": "4.9.2",
+   "bundle_id": "com.rogueamoeba.AirfoilSpeakers",
+   "min_macos": "10.9.0",
+   "role": "Legacy receiver; keep only for older macOS nodes, do not install beside Satellite 5.12.6",
+   "zip": "AirfoilSpeakers-492.zip",
+   "sha256": "ee30619d91ec88fe7a64c1c8a098c619aad850595fbb8d7f23f8b8ba8a1ceb77"
+  },
+  {
+   "name": "Airfoil Video Player",
+   "version": "4.9.2",
+   "bundle_id": "com.rogueamoeba.AirfoilVideoPlayer",
+   "min_macos": "10.9.0",
+   "role": "Video+audio AirPlay receiver companion; Mac as TV-class endpoint beside Fire TV / Roku",
+   "zip": "AirfoilVideoPlayer-492.zip",
+   "sha256": "fa752b23fc62414a659da6c18b72e4f5ff476edecf01be53a35fdc701062aae7"
+  },
+  {
+   "name": "Audio Hijack",
+   "version": "3.5.7",
+   "bundle_id": "com.rogueamoeba.audiohijack3",
+   "min_macos": "10.11.0",
+   "role": "Capture/process/record/broadcast any Mac app or input; session graph feeds Airfoil/mesh share",
+   "zip": "AudioHijack-357.zip",
+   "sha256": "12bbfb98c7973aca3956f1ed0018ea43e2da3926ad12363dbec9711bfc87a0fb"
+  }
+ ],
+ "big_sur_11_7_1": "All four run natively (min OS 10.9-11.0). Provider Sparkle updates disabled at install; our Golden Gate appcast serves only our own modules.",
+ "apple_system_apps_cataloged_only": [
+  {
+   "name": "Automator",
+   "version": "2.10",
+   "min_macos": "11.7",
+   "sha256": "1ccbcf947205ced87a15e4992421184af98dbc0489ab28c7ff95f8b32bc443f0",
+   "module": "workflow_pipeline.py"
+  },
+  {
+   "name": "Mission Control",
+   "version": "1.2",
+   "min_macos": "11.7",
+   "sha256": "756523b221a6f735c3de7c5ed008abb3c479762cdcea27efa0ecc3a98a16d5fd",
+   "module": "spaces.py"
+  },
+  {
+   "name": "Siri",
+   "version": "1.0",
+   "min_macos": "11.7",
+   "sha256": "93759c5556ed278835b70b92631e3485377644d7bed5367dde343b6a3100c7b5",
+   "module": "voice.py"
+  },
+  {
+   "name": "Time Machine",
+   "version": "1.3",
+   "min_macos": "11.7",
+   "sha256": "05e19410e388177c4120522e671a3a246e0dd0c3c9fb7aa1e113831f3b47bd56",
+   "module": "snapshot.py"
+  }
+ ]
+}

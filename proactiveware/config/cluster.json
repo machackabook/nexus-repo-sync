@@ -1,0 +1,16 @@
+{
+  "cluster": "Nexus Generation GaiaSSoul",
+  "repo": "https://github.com/machackabook/nexus-proactiveware",
+  "repo_raw_url": "https://raw.githubusercontent.com/machackabook/nexus-repo-sync/main/proactiveware",
+  "hub_url": "http://192.168.1.228:8891",
+  "hub_port": 8891,
+  "token": "",
+  "interval_seconds": 15,
+  "devices": [
+    {"name":"macbook","role":"console+sensor","os":"macOS Big Sur 11.7.1"},
+    {"name":"penguin","role":"sensor","os":"Chromebook Linux","tailnet":"100.84.187.99"},
+    {"name":"gaiaswindow","role":"sensor+powershell","os":"Windows","tailnet":"100.75.134.30","lan":"192.168.1.230"},
+    {"name":"samsung","role":"hub+sensor+device-assistant","os":"Android Termux","lan":"192.168.1.228"},
+    {"name":"firetv-toshiba","role":"sensor","os":"Fire OS node","lan":"192.168.1.64"}
+  ]
+}

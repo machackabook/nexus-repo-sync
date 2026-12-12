@@ -1,0 +1,97 @@
+{
+  "files": {
+    ".github/workflows/verify.yml": {
+      "blake2b": "72acc508acfb3c0328413080eaa20f6136d1ad8db35ab5917e1d74a86f960cad",
+      "sha256": "1047ed6ce15e7ba74bcf7ab075321d861507dd8955f245ff8c7c7da7053800b0",
+      "size": 564
+    },
+    ".gitignore": {
+      "blake2b": "700c569359933080f4c407c0c0a2e56d94bd2997a23d3cd2c1546471c6906f15",
+      "sha256": "77834f51e57553bb6b53ed956d1290c1be722f13c0f4aa1675888416d7693b44",
+      "size": 32
+    },
+    "README.md": {
+      "blake2b": "1bc131da18ad877eb1d6fb2dd2e21c7ee2b22fe4072eca54e8e2291c313e80dc",
+      "sha256": "6076fec59d70ceb98562e9a9d078c5325af80a4acb94f5237c8dc2c32d7d2037",
+      "size": 3059
+    },
+    "bootstrap.sh": {
+      "blake2b": "635b8a4aafffb15965caac3407e656a84669be6105e4991b066241581f78f75a",
+      "sha256": "ea4d09aabd75cfba2e2ecb3c3af5fa5d7f3161b50de326dd9044827fcd7be6fd",
+      "size": 1148
+    },
+    "config/cluster.json": {
+      "blake2b": "37927ee99689b1b6b6bfcb46a17ce920cae65940dbeaeead8b835e6d2fef72a2",
+      "sha256": "3dc1e1fe4ab73d0c1a386a95b25886738ea58fc7a807ebf48e4797c2fcde07e8",
+      "size": 813
+    },
+    "core/agent.py": {
+      "blake2b": "61e2062ec092ad71ee56e51e9bf29b5aa754a816cf2f087c7a99414506788d35",
+      "sha256": "8c70fa4a07a5ecfa9ee6c45ee7e238e913c9743467f4c28f420ecc54c0f2d8c8",
+      "size": 5956
+    },
+    "core/hub.py": {
+      "blake2b": "76defdb309eb764f92cb92cf49f5cf01b9e694157a56793b377badc3e254e004",
+      "sha256": "848f68d896e25052ea6e66a0d9bbec94b1fcf3eff8a466b63aea4fc2b576583f",
+      "size": 4721
+    },
+    "core/merkle.py": {
+      "blake2b": "d250a42f5e02e4386fa81542d9ff6fe46ea8ff62f0cd351023004cbb6a357609",
+      "sha256": "27c72608ddfc0280e2e6c285058be57ba73a2107d03a7644fc15f567287348be",
+      "size": 2512
+    },
+    "core/vault.py": {
+      "blake2b": "df015ec82ffe2e6a045489092106c393c5f48549585bd01560bc8cf3ade88016",
+      "sha256": "4a4ac26af08ef90d7d2c6986eff0b0c66ffaf02e37e25cf8c0885e785fdbc676",
+      "size": 2745
+    },
+    "core/verify.py": {
+      "blake2b": "17fb66bd038f6a41d148290cc27fac4f6db4396aadff6b0457fe7733eacba6ae",
+      "sha256": "3a99841823595dc67b52872e4502d8cb6b1d5827de092a141be8e32584d002e0",
+      "size": 1979
+    },
+    "devices/firetv/agent.js": {
+      "blake2b": "e0f650438f222854d8d8f855185b7acf699a85629c9f608ea62e1ae22d996ccd",
+      "sha256": "16ce9c3ebee3d7e9f1e739af4ef0f857e7ad5e8162d8512eaafd609774b7f13d",
+      "size": 1392
+    },
+    "devices/firetv/install.txt": {
+      "blake2b": "fade824ec618d224078ec2da6f2e03c519ce5138426b2ceebfc731c914cc1b89",
+      "sha256": "d580bd5d1d765d12c015e899e1fcef8204c0de1a05f8f4bc25150040311d8d15",
+      "size": 323
+    },
+    "devices/gaiaswindow/install.ps1": {
+      "blake2b": "f0555f702f1f88fbaa8423b3b2ff94e076b228ac2de8d01d6462050c7e26859d",
+      "sha256": "598ee08744956967d1ab2c5eb0b29019b8b2968fa51154cb98f58a87556e4768",
+      "size": 882
+    },
+    "devices/macbook/install.sh": {
+      "blake2b": "ea4ac17e1f118581ae50624eac6d447f03a1e5fc3f9ac82c4b640a2acea4d432",
+      "sha256": "ab44a50e44a5e374af941c800ccd90e235e733c42a6bd8962f0eb963814f7959",
+      "size": 1045
+    },
+    "devices/penguin/install.sh": {
+      "blake2b": "4b6dda9a7d8af167891f597730e2df0d3fd83590a8540d43288b9891249f29b8",
+      "sha256": "772c8c922704fd2b2bb9b9a1dd8fe17d6075d301e241f83d2f31abdb67e1ac9c",
+      "size": 763
+    },
+    "devices/samsung/install-termux.sh": {
+      "blake2b": "65bd091a38d5a45ecb6a71f5945cb8bfd8ed73cfd236f65dcabc50bf41341572",
+      "sha256": "11afdb67561a1d590f68ac6c45910ed01ef50275ebe0c6feb6f0fd5f76a81577",
+      "size": 749
+    },
+    "tools/build_manifest.py": {
+      "blake2b": "b448c552636bd5a8c9fbdbefe96a7944fb04a2b91570bbe7c26e45d0c1ff0d0f",
+      "sha256": "2cd801bd8565b581e8a33dd818fa0553996e0e3953235834362bdd6c4c64d0a5",
+      "size": 412
+    },
+    "uninstall.sh": {
+      "blake2b": "910d588fbbcd82bba48171addf881111e7c4c39abc9f98057b3189a2fb09dc82",
+      "sha256": "bdc9af2b99092e8a79f87651e5861807a0b4267dae3f14e213720b88ab0d9e61",
+      "size": 554
+    }
+  },
+  "merkle_blake2b": "4ea75d161ef17f89e43ce2a04e9f25946387d4d72ba1afffec92ca9d1cac3be9",
+  "merkle_sha256": "d3a96a6eecad929630d097307498665f85c99386e981e4732f300e330129e695",
+  "version": 1
+}

@@ -1,0 +1,1 @@
+{"id":"singular-audio","name":"Singular Audio System","routes":["/api/audio/endpoints","/api/audio/route"],"panels":["endpoints","route-planner","alexa-leg","airfoil-leg"],"merges":["airfoil-satellite-5.12.6","audio-hijack-3.5.7","airfoil-video-4.9.2","samsung-mesh-audio","echo-dot-alexa","firetv","roku"]}

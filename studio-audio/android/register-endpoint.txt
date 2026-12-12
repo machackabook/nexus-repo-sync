@@ -1,0 +1,6 @@
+Samsung leg already live: mesh-audio share :8891 (catalog/stream/status),
+Bluetooth A2DP bond to Echo Dot-UMM. Nexus Studio reaches it via
+/api/audio/endpoints; route samsung-mesh -> echo-dot plans over the BT bond.
+Alexa leg: Alexa app + voice on the Dot, Echo linked to Fire TV in-app.
+No Alexa connector/API exists; home-automation triggers = Alexa routines
+(voice/app) + Nexus webhook calls into studio_api with X-Nexus-Token.

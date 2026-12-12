@@ -1,0 +1,16 @@
+name: verify-merkle
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Syntax check (all files)
+        run: |
+          python3 -m compileall -q core tools
+          bash -n bootstrap.sh devices/macbook/install.sh devices/penguin/install.sh devices/samsung/install-termux.sh
+          node --check devices/firetv/agent.js
+      - name: Merkle integrity (SHA256 + BLAKE2b)
+        run: python3 core/verify.py
