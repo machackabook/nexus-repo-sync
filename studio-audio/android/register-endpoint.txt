@@ -1,6 +1,9 @@
-Samsung leg already live: mesh-audio share :8891 (catalog/stream/status),
-Bluetooth A2DP bond to Echo Dot-UMM. Nexus Studio reaches it via
-/api/audio/endpoints; route samsung-mesh -> echo-dot plans over the BT bond.
+Hub receivers (user direction 2026-12-12): Samsung + Toshiba Fire TV.
+Samsung is the primary receiver and mesh-audio share :8891
+(catalog/stream/status), with Bluetooth A2DP bond to Echo Dot-UMM.
+Toshiba Fire TV (.64) is the second receiver; Samsung/Alexa leg wakes and
+controls it, ADB/http remain the local control paths. Nexus Studio reaches
+both via /api/audio/endpoints; hub_receivers = [samsung-mesh, firetv].
 Alexa leg: Alexa app + voice on the Dot, Echo linked to Fire TV in-app.
 No Alexa connector/API exists; home-automation triggers = Alexa routines
 (voice/app) + Nexus webhook calls into studio_api with X-Nexus-Token.

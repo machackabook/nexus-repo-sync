@@ -14,14 +14,18 @@ ENDPOINTS = [
  {"id":"macbook-hijack","name":"MacBook Audio Hijack 3.5.7","kind":"source+processor","os":"macos","protocols":["coreaudio","airplay-out","record","broadcast","bluetooth-a2dp"],"host":None,"port":None},
  {"id":"macbook-video","name":"MacBook Airfoil Video Player 4.9.2","kind":"sink","os":"macos","protocols":["airplay-video"],"host":None,"port":7000},
  {"id":"gaiaswindow-airfoil","name":"gaiaswindow Airfoil (DESKTOP-BUSPL7M speaker seen)","kind":"source+controller","os":"windows","protocols":["airplay-out"],"host":"192.168.1.230","port":None},
- {"id":"samsung-mesh","name":"Samsung mesh-audio share","kind":"source+sink","os":"android","protocols":["http-share","bluetooth-a2dp"],"host":"192.168.1.228","port":8891},
+ {"id":"samsung-mesh","name":"Samsung audio receiver + mesh share","kind":"receiver+source","hub_role":"primary-receiver","os":"android","protocols":["http-share","bluetooth-a2dp"],"host":"192.168.1.228","port":8891},
  {"id":"echo-dot","name":"Echo Dot-UMM / Alexa","kind":"sink+voice","os":"alexa","protocols":["bluetooth-a2dp","alexa-voice","alexa-app"],"host":None,"port":None},
- {"id":"firetv","name":"Fire TV Toshiba","kind":"sink","os":"fireos","protocols":["alexa-linked","adb","http"],"host":"192.168.1.64","port":5555},
+ {"id":"firetv","name":"Toshiba Fire TV audio receiver","kind":"receiver","hub_role":"primary-receiver","os":"fireos","protocols":["alexa-linked","adb","http"],"host":"192.168.1.64","port":5555},
  {"id":"roku-hisense","name":"Hisense Roku Bedroom","kind":"sink","os":"roku","protocols":["ecp","airplay"],"host":"192.168.1.251","port":8060},
  {"id":"roku-stick","name":"Roku 4K Stick","kind":"sink","os":"roku","protocols":["ecp"],"host":"192.168.1.232","port":8060},
  {"id":"chromebook","name":"Chromebook penguin","kind":"source+sink","os":"chromeos","protocols":["pipewire","http-share"],"host":"192.168.1.85","port":None},
 ]
+HUB_RECEIVERS = ["samsung-mesh", "firetv"]  # user direction 2026-12-12
 BRIDGES = [  # (from_protocol, to_protocol, via, note)
+ ("http-share","http","samsung-mesh","Samsung receiver hands the hub stream to the Toshiba Fire TV receiver"),
+ ("airplay-out","http-share","gaiaswindow-airfoil","Hub converts Airfoil/Hijack output to the Samsung receiver share"),
+ ("airplay-out","http","samsung-mesh","Airfoil/Hijack source enters Samsung receiver; Samsung/Alexa leg wakes Fire TV receiver"),
  ("http-share","bluetooth-a2dp","samsung-mesh","Samsung plays share out to Echo Dot bond"),
  ("coreaudio","airplay-out","macbook-hijack","Hijack session -> Airfoil -> Satellite/Echo-class receivers"),
  ("airplay-out","airplay","gaiaswindow-airfoil","gaiaswindow Airfoil -> MacBook Satellite / Roku AirPlay"),
@@ -53,7 +57,7 @@ def endpoints(live=True):
     eps = [dict(e) for e in ENDPOINTS]
     if live:
         for e in eps: e["reachable"] = probe(e["host"], e["port"])
-    return {"endpoints": eps, "mdns_airplay": discover_mdns() if live else []}
+    return {"hub_receivers": HUB_RECEIVERS, "endpoints": eps, "mdns_airplay": discover_mdns() if live else []}
 
 def plan_route(source_id, sink_id):
     src = next((e for e in ENDPOINTS if e["id"]==source_id), None)
@@ -63,10 +67,14 @@ def plan_route(source_id, sink_id):
     if shared: return {"ok":True,"hops":[source_id,sink_id],"via":sorted(shared)[0]}
     for fp,tp,via,note in BRIDGES:
         if fp in src["protocols"] and tp in snk["protocols"]:
-            return {"ok":True,"hops":[source_id,via,sink_id],"via":f"{fp}->{tp}","note":note}
+            hops = [source_id,sink_id] if via == source_id else [source_id,via,sink_id]
+            return {"ok":True,"hops":hops,"via":f"{fp}->{tp}","note":note}
     return {"ok":False,"error":"no native path; add a bridge node (Samsung BT or Mac Hijack/Airfoil)","source":src["protocols"],"sink":snk["protocols"]}
 
 if __name__ == "__main__":
     print(json.dumps(endpoints(live=False), indent=1))
     print(plan_route("gaiaswindow-airfoil","macbook-satellite"))
+    print(plan_route("gaiaswindow-airfoil","samsung-mesh"))
+    print(plan_route("gaiaswindow-airfoil","firetv"))
+    print(plan_route("samsung-mesh","firetv"))
     print(plan_route("samsung-mesh","echo-dot"))
