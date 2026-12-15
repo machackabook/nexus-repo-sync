@@ -1,6 +1,14 @@
 name: NEXUS Engram Transport
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "nexus_transport.py"
+      - "scripts/engram_receiver.py"
+      - "tests/**"
+      - ".github/workflows/engram-transport.yml"
+  workflow_dispatch:
   repository_dispatch:
     types: [nexus.engram.v1]
   pull_request:
