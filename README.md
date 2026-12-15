@@ -126,3 +126,17 @@ Preserve. Enhance. Synthesize. Source code is the only trusted neighbor.
 ## NEXUS NCBRE Integration
 
 NCBRE uses a SHA-256 Git object-format repository. This sync contract defines native fast-forward-only handling and a clearly labeled archive-snapshot fallback when a SHA-1-only client cannot fetch it: [NCBRE synchronization contract](docs/NCBRE_SYNC_CONTRACT_V1.md). Archive snapshots are not represented as full Git history.
+
+## NEXUS Engram Transport
+
+Authenticated, hash-checked GitHub transport is implemented in this repository.
+
+- Client: `nexus_transport.py`
+- Receiver: `scripts/engram_receiver.py`
+- Receiver workflow: `.github/workflows/engram-transport.yml`
+- Operating contract: `docs/engram/TRANSPORT-IMPLEMENTATION.md`
+
+The client publishes public-safe engrams through GitHub repository_dispatch. The receiver validates the envelope, stores it under `docs/engram/inbox/`, and appends a receipt. The sender verifies the stored content through the GitHub Contents API.
+
+Only PUBLIC, QUARANTINED records are accepted here. Private Memory Fabric material and credentials must remain in a private store. A dispatch acknowledgement is not a completed transfer; require read-back verification.
+
