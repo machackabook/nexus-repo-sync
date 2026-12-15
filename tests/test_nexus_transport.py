@@ -28,6 +28,12 @@ class TransportValidationTests(unittest.TestCase):
     def test_rejects_credential_shaped_content(self):
         value = envelope({"note": "token ghp_abcdefghijklmnopqrstuvwxyz123456"})
         with self.assertRaises(TransportError): validate_envelope(value)
+    def test_rejects_non_string_class(self):
+        value = envelope(); value["class"] = []
+        with self.assertRaises(TransportError): validate_envelope(value)
+    def test_rejects_non_string_sensitivity(self):
+        value = envelope(); value["sensitivity"] = []
+        with self.assertRaises(TransportError): validate_envelope(value)
     def test_digest_is_deterministic(self):
         self.assertEqual(content_digest({"b": 2, "a": 1}), content_digest({"a": 1, "b": 2}))
 
