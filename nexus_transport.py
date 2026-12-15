@@ -39,11 +39,11 @@ def validate_envelope(envelope: Any) -> dict[str, Any]:
         raise TransportError("Unsupported schema")
     if not isinstance(envelope["engram_id"], str) or not ID_RE.fullmatch(envelope["engram_id"]):
         raise TransportError("engram_id must be 3-128 safe filename characters")
-    if envelope["class"] not in {"SOURCE", "SYNTHESIS", "DECISION", "OPEN", "STATUS"}:
+    if not isinstance(envelope["class"], str) or envelope["class"] not in {"SOURCE", "SYNTHESIS", "DECISION", "OPEN", "STATUS"}:
         raise TransportError("Unsupported engram class")
-    if envelope["sensitivity"] != "PUBLIC":
+    if not isinstance(envelope["sensitivity"], str) or envelope["sensitivity"] != "PUBLIC":
         raise TransportError("Only PUBLIC projections may enter this repository")
-    if envelope["status"] != "QUARANTINED":
+    if not isinstance(envelope["status"], str) or envelope["status"] != "QUARANTINED":
         raise TransportError("New engrams must enter QUARANTINED")
     for field in ("source_identity", "source_location", "observed_at", "provenance"):
         if not isinstance(envelope[field], str) or not envelope[field].strip():
@@ -123,7 +123,7 @@ def status(repo: str = DEFAULT_REPO) -> dict[str, Any]:
                 "transport": "GitHub repository_dispatch", "required_environment": "GH_TOKEN"}
     code, body = _request("GET", _url(repo))
     meta = json.loads(body)
-    return {"status": "CONNECTED", "repository": meta["full_name"], "visibility": meta["visibility"],
+    return {"status": "AUTHENTICATED_READ", "repository": meta["full_name"], "visibility": meta["visibility"],
             "default_branch": meta["default_branch"], "transport": "GitHub repository_dispatch"}
 
 def main(argv: list[str] | None = None) -> int:
