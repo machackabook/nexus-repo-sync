@@ -136,7 +136,7 @@ Authenticated, hash-checked GitHub transport is implemented in this repository.
 - Receiver workflow: `.github/workflows/engram-transport.yml`
 - Operating contract: `docs/engram/TRANSPORT-IMPLEMENTATION.md`
 
-The client publishes public-safe engrams through GitHub repository_dispatch. The receiver validates the envelope, stores it under `docs/engram/inbox/`, and appends a receipt. The sender verifies the stored content through the GitHub Contents API.
+The client publishes public-safe engrams through GitHub repository_dispatch. The receiver validates the envelope, stores it under `docs/engram/inbox/`, and appends a receipt. The sender verifies the stored content through the GitHub Contents API. Source inventory: `docs/engram/SOURCE_CATALOG.md`.
 
 Only PUBLIC, QUARANTINED records are accepted here. Private Memory Fabric material and credentials must remain in a private store. A dispatch acknowledgement is not a completed transfer; require read-back verification.
 
