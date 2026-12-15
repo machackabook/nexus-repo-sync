@@ -1,0 +1,24 @@
+{
+  "schema": "GAIA_PROJECT_MEMORY_BINDING_V1",
+  "project": "machackabook/nexus-repo-sync",
+  "fabric_authority": "machackabook/NEXUS-SENTINEL-LEDGER",
+  "role": "controlled_repository_transport",
+  "mode": "local-first",
+  "default_read": "deny",
+  "default_write": "local-only",
+  "raw_chat_ingestion": false,
+  "allowed_event_types": [
+    "sync.receipt",
+    "dispatch.receipt"
+  ],
+  "consumes_only": [
+    "approved.sync.request"
+  ],
+  "automatic_cross_repo_write": false,
+  "requires_operator_authorization": true,
+  "transport": {
+    "enabled": false,
+    "endpoint_env": "GAIA_MEMORY_FABRIC_ENDPOINT",
+    "credential_env": "GAIA_MEMORY_FABRIC_TOKEN"
+  }
+}
