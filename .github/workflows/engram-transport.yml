@@ -34,8 +34,8 @@ jobs:
       - name: Persist received engram
         if: github.event_name == 'repository_dispatch'
         env:
-          GITHUB_EVENT_PATH: \${{ github.event_path }}
-          GITHUB_RUN_ID: \${{ github.run_id }}
+          GITHUB_EVENT_PATH: ${{ github.event_path }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
         run: python scripts/engram_receiver.py
       - name: Commit verified receipt
         if: github.event_name == 'repository_dispatch'
